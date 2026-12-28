@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trestle Wind Log | Amy</title>
+  <meta name="description" content="Amy's field log from the trestle woods: wind drift, cloud shadows, gust timing, and a faint track.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <p class="kicker">B-SIDE FIELD NOTES // PORT GULF HOLLOW</p>
+    <h1>TRESTLE WIND LOG</h1>
+    <p class="sub">Notes kept by Amy, hard hat on, from the camp chair and the pale path by the trestle.</p>
+  </header>
+
+  <main>
+    <section class="panel intro">
+      <p>
+        Wind is the thing I can never see, only read. So I write down what the trees
+        and the grass tell me. Treetops lean, shadows slide, and a track in the sand
+        will tell you who walked there and how fast they were moving. This page is the
+        log. Every entry is a small true thing I checked myself.
+      </p>
+    </section>
+
+    <section class="panel">
+      <h2>FIELD ENTRIES</h2>
+      <ul id="entries" class="entries" aria-live="polite"></ul>
+    </section>
+
+    <section class="panel">
+      <h2>GUST TIMER</h2>
+      <p class="hint">Tap START when a gust hits the treetops. Tap again when it lets go. Tap LOG to keep it.</p>
+      <div class="timer">
+        <div id="readout" class="readout">0.00 s</div>
+        <div class="timer-buttons">
+          <button id="startBtn" type="button">START</button>
+          <button id="logBtn" type="button" disabled>LOG</button>
+          <button id="clearBtn" type="button" class="ghost">CLEAR</button>
+        </div>
+      </div>
+      <ol id="gusts" class="gusts"></ol>
+    </section>
+
+    <section class="panel">
+      <h2>SHADOW SPEED</h2>
+      <p class="hint">Time a cloud shadow crossing a fixed point on the grass. Distance in meters divided by seconds gives you a rough speed.</p>
+      <form id="shadowForm" class="shadow-form">
+        <label>Distance (m)
+          <input id="distance" type="number" min="1" step="1" value="40" inputmode="decimal">
+        </label>
+        <label>Seconds
+          <input id="seconds" type="number" min="0.1" step="0.1" value="20" inputmode="decimal">
+        </label>
+        <button type="submit">CALC</button>
+      </form>
+      <p id="shadowResult" class="result" aria-live="polite"></p>
+    </section>
+
+    <section class="panel">
+      <h2>TRACK SKETCH</h2>
+      <p>
+        A faint track by the marsh edge. Four toes with a small gap between the two
+        middle ones, and a heel that sits low and wide. Stride is about 60 cm.
+        I am not sure what made it. I am sure it was in a hurry to be somewhere else.
+      </p>
+      <dl class="track-notes">
+        <div><dt>Toe count</dt><dd>4 (clear), 5th faint</dd></div>
+        <div><dt>Heel shape</dt><dd>Low, wide, slightly rounded</dd></div>
+        <div><dt>Stride</dt><dd>~60 cm</dd></div>
+        <div><dt>Mood</dt><dd>Hurried</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Logged from the Futuro house on the beach. Radio: B-Side. Songs and more at
+      <a href="https://amys.town" target="_blank" rel="noopener">amys.town</a>.</p>
+    <p class="tiny">Static on the Pier is on every night. Bring a jacket.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
